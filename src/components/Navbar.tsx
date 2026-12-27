@@ -33,9 +33,6 @@ export default function Navbar() {
           <a href="#top" className={`${navLinkClass} hidden sm:inline`}>
             Beranda
           </a>
-          <a href="#materi" className={`${navLinkClass} hidden sm:inline`}>
-            Jelajahi Materi
-          </a>
           <a
             href="#materi"
             className="rounded-xl bg-accent px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover sm:px-4"
