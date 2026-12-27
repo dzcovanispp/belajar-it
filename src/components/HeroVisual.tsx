@@ -42,16 +42,22 @@ const chips = [
 export default function HeroVisual() {
   return (
     <div
-      className="fade-up relative mx-auto hidden w-full max-w-[360px] lg:block"
-      style={{ animationDelay: '220ms' }}
+      className="fade-up relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]"
+      style={{ animationDelay: '180ms' }}
       aria-hidden="true"
     >
       {/* Semburat cahaya lembut di belakang kartu */}
-      <div className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle_at_50%_45%,rgba(96,165,250,0.22),rgba(124,58,237,0.16)_45%,transparent_72%)] blur-2xl" />
+      <div className="aura-pulse pointer-events-none absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle_at_50%_45%,rgba(96,165,250,0.22),rgba(124,58,237,0.16)_45%,transparent_72%)] blur-2xl" />
 
       {/* Titik cahaya dekoratif */}
-      <span className="absolute left-6 top-1/2 h-1.5 w-6 rounded-full bg-cpp/40 blur-[6px]" />
-      <span className="absolute right-10 top-6 h-1.5 w-1.5 rounded-full bg-gold/50 blur-[3px]" />
+      <span
+        className="float-chip absolute left-6 top-1/2 h-1.5 w-6 rounded-full bg-cpp/40 blur-[6px]"
+        style={{ animationDuration: '6.5s' }}
+      />
+      <span
+        className="float-chip absolute right-10 top-6 h-1.5 w-1.5 rounded-full bg-gold/50 blur-[3px]"
+        style={{ animationDuration: '5.2s', animationDelay: '1.4s' }}
+      />
 
       {/* Lencana ikon mengambang */}
       {chips.map((chip) => (
@@ -65,7 +71,7 @@ export default function HeroVisual() {
       ))}
 
       {/* Kartu kode mini berbingkai gradasi emas-biru tipis */}
-      <div className="relative mx-auto w-[272px] rounded-2xl bg-gradient-to-br from-gold/85 via-cpp/40 to-violet-400/70 p-[1.5px] shadow-[0_34px_60px_-32px_rgba(0,0,0,0.85)]">
+      <div className="code-frame relative mx-auto w-[272px] rounded-2xl bg-gradient-to-br from-gold/85 via-cpp/40 to-violet-400/70 p-[1.5px] shadow-[0_34px_60px_-32px_rgba(0,0,0,0.85)]">
         <div className="overflow-hidden rounded-[calc(1rem-1.5px)] bg-code-bg">
           {/* Bar judul ala editor */}
           <div className="flex items-center gap-2 border-b border-white/10 px-3.5 py-2.5">

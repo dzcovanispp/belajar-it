@@ -18,7 +18,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
   const isActive = course.status === 'active'
   const showLogo = Boolean(course.logoPath) && !logoFailed
   const FallbackIcon = fallbackIcons[course.fallbackLabel] ?? null
-  const delay = `${300 + index * 60}ms`
+  const delay = `${index * 55}ms`
 
   const body = (
     <>

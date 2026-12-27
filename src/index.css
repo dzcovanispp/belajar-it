@@ -118,6 +118,101 @@ body {
   animation: fade-up 380ms ease-out both;
 }
 
+/* Semburat glow hero yang melayang pelan: bikin latar terasa hidup. */
+.hero-ambient::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      30rem 20rem at 22% 28%,
+      rgba(59, 130, 246, 0.22) 0%,
+      rgba(59, 130, 246, 0) 70%
+    ),
+    radial-gradient(
+      28rem 20rem at 76% 42%,
+      rgba(124, 58, 237, 0.26) 0%,
+      rgba(124, 58, 237, 0) 72%
+    ),
+    radial-gradient(
+      20rem 14rem at 52% 88%,
+      rgba(247, 201, 72, 0.1) 0%,
+      rgba(247, 201, 72, 0) 70%
+    );
+  animation: ambient-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+/* Kilau tipis yang menyapu judul hero, pelan saja. */
+.heading-glow {
+  background: linear-gradient(
+    100deg,
+    #f8fafc 0%,
+    #c7d2fe 32%,
+    #f7e7b0 50%,
+    #c7d2fe 68%,
+    #f8fafc 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    fade-up 380ms ease-out both,
+    heading-sheen 9s ease-in-out infinite;
+}
+
+@keyframes heading-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Aura di belakang kartu kode berdenyut halus. */
+.aura-pulse {
+  animation: aura-pulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes aura-pulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Bingkai gradasi kartu kode bergeser pelan. */
+.code-frame {
+  background-size: 200% 200%;
+  animation: frame-shift 10s ease-in-out infinite alternate;
+}
+
+@keyframes frame-shift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
 /* Gerak mengambang sangat pelan untuk lencana ikon di hero. */
 @keyframes float-y {
   0%,
@@ -220,6 +315,10 @@ body {
     animation: none !important;
   }
 
+  .hero-ambient::before,
+  .heading-glow,
+  .aura-pulse,
+  .code-frame,
   .float-chip,
   .snippet-a,
   .snippet-b {
