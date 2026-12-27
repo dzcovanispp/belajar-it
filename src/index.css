@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palet Clean Tech Light — Slate & Teal-Cyan */
-  --color-page: #f8fafc;
-  --color-card: #ffffff;
-  --color-line: #e2e8f0;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-brand: #0f766e;
-  --color-brand-hover: #115e59;
-  --color-brand-light: #0d9488;
-  --color-soft: #f0fdfa;
-  --color-soft-strong: #ccfbf1;
-  --color-soft-ink: #115e59;
-  --color-accent: #0f766e;
-  --color-accent-hover: #115e59;
-  /* DNA warna hover per materi */
-  --color-cpp: #3b6fd8;
-  --color-py-blue: #1d4e89;
-  --color-py-amber: #f59e0b;
+  /* Palet Deep Indigo – Violet Glow – Warm Gold */
+  --color-page: #161436;
+  --color-card: #232056;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-ink: #f8fafc;
+  --color-muted: #b8c0e0;
+  --color-gold: #f7c948;
+  --color-gold-hover: #fde047;
+  --color-cpp: #60a5fa;
+  --color-python: #f7c948;
+  --color-chip-ink: #c7d2fe;
+  --color-pill-idle: #e2e8f0;
+  --color-foot: #94a3b8;
+  /* Warna kartu kode di HeroVisual */
+  --color-code-bg: #1a1848;
+  --color-code-ink: #dde3f7;
+  --color-code-kw: #7da2f5;
+  --color-code-str: #f7c948;
+  --color-code-num: #c4b5fd;
+  --color-code-dim: #9aa4d6;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 
 html {
@@ -57,53 +61,52 @@ body {
   }
 }
 
-/* Latar hero terang: semburat radial biru-toska lembut di atas #F8FAFC. */
+/* Latar hero: gradasi indigo + semburat glow biru & ungu sangat tipis. */
 .hero-ambient {
   background-color: var(--color-page);
   background-image:
     radial-gradient(
-      58rem 26rem at 50% -6rem,
-      rgba(224, 242, 254, 0.95) 0%,
-      rgba(224, 242, 254, 0) 70%
+      36rem 20rem at 8% -6%,
+      rgba(59, 130, 246, 0.26) 0%,
+      rgba(59, 130, 246, 0) 70%
     ),
     radial-gradient(
-      34rem 22rem at 88% 0%,
-      rgba(204, 251, 241, 0.72) 0%,
-      rgba(204, 251, 241, 0) 70%
+      34rem 22rem at 92% 4%,
+      rgba(124, 58, 237, 0.3) 0%,
+      rgba(124, 58, 237, 0) 72%
     ),
-    radial-gradient(
-      30rem 20rem at 6% 4%,
-      rgba(224, 242, 254, 0.55) 0%,
-      rgba(224, 242, 254, 0) 70%
-    );
+    linear-gradient(155deg, #1e2157 0%, #2b256f 52%, #211b52 100%);
 }
 
-/* Subtle dot grid yang memudar mulus ke latar halaman. */
+/* Pola titik sangat halus yang memudar ke bawah. */
 .hero-dots {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
   background-position: -1px -1px;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 92%
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 95%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 92%
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 95%
   );
 }
 
-/* Staggered entrance: opacity 0 -> 1, translateY 10px -> 0.
+/* Staggered entrance: opacity 0 -> 1, translateY 12px -> 0.
    Pakai `transform` (bukan `translate`) supaya fill-mode animation
-   tidak mengunci properti `translate` milik hover:-translate-y-1. */
+   tidak mengunci properti `translate` milik hover:-translate-y-1.5. */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -112,34 +115,83 @@ body {
 }
 
 .fade-up {
-  animation: fade-up 350ms ease-out both;
+  animation: fade-up 380ms ease-out both;
 }
 
-/* Hover taktil kartu materi sesuai DNA warna masing-masing web. */
+/* Gerak mengambang sangat pelan untuk lencana ikon di hero. */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-chip {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+/* Cuplikan kode berganti halus antara C++ dan Python. */
+@keyframes snippet-a {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes snippet-b {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.snippet-a {
+  animation: snippet-a 12s ease-in-out infinite;
+}
+
+.snippet-b {
+  animation: snippet-b 12s ease-in-out infinite;
+}
+
+/* Hover taktil kartu materi sesuai aksen masing-masing materi. */
+.course-card {
+  transition:
+    transform 250ms ease-out,
+    border-color 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
 .course-card[data-accent="cpp"]:hover,
 .course-card[data-accent="cpp"]:focus-visible {
   border-color: var(--color-cpp);
   box-shadow:
-    0 14px 30px -18px rgba(59, 111, 216, 0.55),
-    0 0 0 1px rgba(59, 111, 216, 0.16);
+    0 18px 40px -22px rgba(96, 165, 250, 0.55),
+    0 0 0 1px rgba(96, 165, 250, 0.18);
 }
 
 .course-card[data-accent="python"]:hover,
 .course-card[data-accent="python"]:focus-visible {
-  border-color: var(--color-py-blue);
+  border-color: var(--color-python);
   box-shadow:
-    0 14px 30px -18px rgba(245, 158, 11, 0.6),
-    0 0 0 1px rgba(245, 158, 11, 0.22);
-}
-
-.course-card[data-accent="cpp"]:hover .card-arrow,
-.course-card[data-accent="cpp"]:focus-visible .card-arrow {
-  color: var(--color-cpp);
-}
-
-.course-card[data-accent="python"]:hover .card-arrow,
-.course-card[data-accent="python"]:focus-visible .card-arrow {
-  color: var(--color-py-amber);
+    0 18px 40px -22px rgba(247, 201, 72, 0.5),
+    0 0 0 1px rgba(247, 201, 72, 0.2);
 }
 
 /* Sembunyikan tombol clear bawaan browser; pakai tombol × sendiri. */
@@ -166,6 +218,20 @@ body {
 
   .fade-up {
     animation: none !important;
+  }
+
+  .float-chip,
+  .snippet-a,
+  .snippet-b {
+    animation: none !important;
+  }
+
+  .snippet-a {
+    opacity: 1;
+  }
+
+  .snippet-b {
+    opacity: 0;
   }
 
   .course-card:hover {

@@ -54,8 +54,3 @@ export const courses: Course[] = [
     fallbackLabel: 'IoT',
   },
 ]
-
-/** URL materi aktif untuk pintasan cepat di navbar. */
-export const quickLinks = courses
-  .filter((course) => course.status === 'active')
-  .map((course) => ({ label: course.title.replace(/^Belajar\s+/i, ''), url: course.url! }))

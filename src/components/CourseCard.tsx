@@ -23,7 +23,13 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
   const body = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center">
+        <div
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${
+            showLogo
+              ? 'bg-white/95 p-2 shadow-[0_12px_26px_-16px_rgba(0,0,0,0.85)]'
+              : 'border border-white/10 bg-white/[0.06]'
+          }`}
+        >
           {showLogo ? (
             <img
               src={course.logoPath}
@@ -32,21 +38,15 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
               onError={() => setLogoFailed(true)}
             />
           ) : FallbackIcon ? (
-            <FallbackIcon className="h-7 w-7 text-brand" strokeWidth={2} />
+            <FallbackIcon className="h-6 w-6 text-chip-ink" strokeWidth={2} />
           ) : (
-            <span className="text-lg font-extrabold tracking-tight text-brand">
+            <span className="text-base font-extrabold tracking-tight text-chip-ink">
               {course.fallbackLabel}
             </span>
           )}
         </div>
 
-        <span
-          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-            isActive
-              ? 'border border-soft-strong bg-soft text-soft-ink'
-              : 'border border-line bg-page text-muted'
-          }`}
-        >
+        <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-chip-ink">
           {course.category}
         </span>
       </div>
@@ -72,13 +72,13 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
         href={course.url}
         data-accent={course.accent}
         style={{ animationDelay: delay }}
-        className="fade-up course-card group flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-5 transition duration-200 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-6"
+        className="fade-up course-card group flex h-full flex-col gap-4 rounded-2xl border border-white/12 bg-card p-5 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-page sm:p-6"
       >
         {body}
 
         <div className="mt-auto flex items-center justify-between gap-3">
           <span className="text-xs font-medium text-muted">{course.meta}</span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors duration-200 ease-out group-hover:text-accent-hover">
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors duration-200 ease-out group-hover:text-gold-hover">
             Mulai Belajar
             <ArrowRight
               className="card-arrow h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
@@ -95,7 +95,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
       data-accent={course.accent}
       aria-disabled="true"
       style={{ animationDelay: delay }}
-      className="fade-up course-card flex h-full flex-col gap-4 rounded-2xl border border-dashed border-line bg-page p-5 opacity-90 sm:p-6"
+      className="fade-up course-card flex h-full flex-col gap-4 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-5 opacity-75 sm:p-6"
     >
       {body}
 

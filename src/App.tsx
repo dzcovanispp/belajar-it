@@ -48,6 +48,13 @@ export default function App() {
     searchRef.current?.focus({ preventScroll: true })
   }, [])
 
+  /** Link kategori di navbar: kosongkan cari, aktifkan filter, scroll ke grid. */
+  const selectFromNav = useCallback((category: CourseFilter) => {
+    setQuery('')
+    setFilter(category)
+    document.getElementById('materi')?.scrollIntoView({ block: 'start' })
+  }, [])
+
   // Pintasan keyboard `/` untuk fokus ke kotak cari.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -86,11 +93,13 @@ export default function App() {
     )
   }, [query, filter])
 
-  const activeCount = courses.filter((course) => course.status === 'active').length
-
   return (
     <div id="top" className="flex min-h-screen flex-col">
-      <Navbar onResetView={resetView} onFocusSearch={focusSearch} />
+      <Navbar
+        filter={filter}
+        onSelectCategory={selectFromNav}
+        onResetView={resetView}
+      />
 
       <main className="flex-1">
         <HeroSection
@@ -98,14 +107,13 @@ export default function App() {
           onQueryChange={setQuery}
           filter={filter}
           onFilterChange={setFilter}
-          activeCount={activeCount}
           inputRef={searchRef}
         />
 
         <section
           id="materi"
           aria-label="Daftar materi"
-          className="shell scroll-mt-20 pb-12 pt-2 sm:pb-14 sm:pt-3"
+          className="shell scroll-mt-16 pb-12 pt-8 sm:pb-14 sm:pt-10"
         >
           <p className="sr-only" aria-live="polite">
             {filtered.length} materi ditemukan
@@ -118,8 +126,8 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <div className="fade-up mx-auto flex max-w-md flex-col items-center gap-2.5 rounded-2xl border border-dashed border-line bg-card px-6 py-10 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-soft text-soft-ink">
+            <div className="fade-up mx-auto flex max-w-md flex-col items-center gap-2.5 rounded-2xl border border-dashed border-white/15 bg-card px-6 py-10 text-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-chip-ink">
                 <SearchX className="h-5 w-5" strokeWidth={2} />
               </span>
               <p className="text-base font-semibold text-ink">
@@ -131,7 +139,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={resetView}
-                className="mt-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 ease-out hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2"
+                className="mt-1.5 rounded-xl bg-gold px-4 py-2 text-sm font-semibold text-page transition-colors duration-200 ease-out hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-page"
               >
                 Reset Pencarian
               </button>
