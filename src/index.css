@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palet Slate–Teal: terang, adem, identitas IT */
+  /* Palet Clean Tech Light — Slate & Teal-Cyan */
   --color-page: #f8fafc;
   --color-card: #ffffff;
   --color-line: #e2e8f0;
   --color-ink: #0f172a;
   --color-muted: #475569;
   --color-brand: #0f766e;
-  --color-brand-deep: #134e4a;
+  --color-brand-hover: #115e59;
   --color-brand-light: #0d9488;
-  --color-soft: #ccfbf1;
-  --color-soft-ink: #0f766e;
-  --color-accent: #0d9488;
-  --color-accent-hover: #0f766e;
+  --color-soft: #f0fdfa;
+  --color-soft-strong: #ccfbf1;
+  --color-soft-ink: #115e59;
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  /* DNA warna hover per materi */
+  --color-cpp: #3b6fd8;
+  --color-py-blue: #1d4e89;
+  --color-py-amber: #f59e0b;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, sans-serif;
@@ -32,12 +37,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Lebar layout full-width yang konsisten untuk semua blok. */
+/* Kontainer full-width proporsional (1360px) untuk semua blok. */
 .shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 1440px;
-  padding-inline: 1.5rem;
+  max-width: 1360px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -46,22 +57,122 @@ body {
   }
 }
 
-/* Gradasi hero: deep slate -> teal gelap. */
-.hero-gradient {
-  background-image: linear-gradient(
-    115deg,
-    #0f172a 0%,
-    #134e4a 58%,
-    #0f766e 100%
+/* Latar hero terang: semburat radial biru-toska lembut di atas #F8FAFC. */
+.hero-ambient {
+  background-color: var(--color-page);
+  background-image:
+    radial-gradient(
+      58rem 26rem at 50% -6rem,
+      rgba(224, 242, 254, 0.95) 0%,
+      rgba(224, 242, 254, 0) 70%
+    ),
+    radial-gradient(
+      34rem 22rem at 88% 0%,
+      rgba(204, 251, 241, 0.72) 0%,
+      rgba(204, 251, 241, 0) 70%
+    ),
+    radial-gradient(
+      30rem 20rem at 6% 4%,
+      rgba(224, 242, 254, 0.55) 0%,
+      rgba(224, 242, 254, 0) 70%
+    );
+}
+
+/* Subtle dot grid yang memudar mulus ke latar halaman. */
+.hero-dots {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 92%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 92%
   );
 }
 
-/* Pola titik halus di latar hero. */
-.hero-dots {
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.16) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  background-position: -1px -1px;
+/* Staggered entrance: opacity 0 -> 1, translateY 10px -> 0.
+   Pakai `transform` (bukan `translate`) supaya fill-mode animation
+   tidak mengunci properti `translate` milik hover:-translate-y-1. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 350ms ease-out both;
+}
+
+/* Hover taktil kartu materi sesuai DNA warna masing-masing web. */
+.course-card[data-accent="cpp"]:hover,
+.course-card[data-accent="cpp"]:focus-visible {
+  border-color: var(--color-cpp);
+  box-shadow:
+    0 14px 30px -18px rgba(59, 111, 216, 0.55),
+    0 0 0 1px rgba(59, 111, 216, 0.16);
+}
+
+.course-card[data-accent="python"]:hover,
+.course-card[data-accent="python"]:focus-visible {
+  border-color: var(--color-py-blue);
+  box-shadow:
+    0 14px 30px -18px rgba(245, 158, 11, 0.6),
+    0 0 0 1px rgba(245, 158, 11, 0.22);
+}
+
+.course-card[data-accent="cpp"]:hover .card-arrow,
+.course-card[data-accent="cpp"]:focus-visible .card-arrow {
+  color: var(--color-cpp);
+}
+
+.course-card[data-accent="python"]:hover .card-arrow,
+.course-card[data-accent="python"]:focus-visible .card-arrow {
+  color: var(--color-py-amber);
+}
+
+/* Sembunyikan tombol clear bawaan browser; pakai tombol × sendiri. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Hormati preferensi pengguna: matikan semua gerakan. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-up {
+    animation: none !important;
+  }
+
+  .course-card:hover {
+    translate: none !important;
+  }
+
+  .course-card:hover .card-arrow {
+    translate: none !important;
+  }
 }

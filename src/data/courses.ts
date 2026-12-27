@@ -1,6 +1,6 @@
-import type { Course, CourseCategory } from '../types/course'
+import type { Course, CourseFilter } from '../types/course'
 
-export const courseCategories: Array<'Semua' | CourseCategory> = [
+export const courseCategories: CourseFilter[] = [
   'Semua',
   'Pemrograman',
   'Teknologi & Hardware',
@@ -14,6 +14,8 @@ export const courses: Course[] = [
       'Pahami dasar logika kode dan pondasi pemrograman C++ dari nol.',
     category: 'Pemrograman',
     status: 'active',
+    accent: 'cpp',
+    meta: '8 Bagian · Pemula',
     url: 'https://belajar-cpp-woad.vercel.app/',
     logoPath: '/logos/cpp.png',
     fallbackLabel: 'C++',
@@ -25,6 +27,8 @@ export const courses: Course[] = [
       'Belajar bahasa Python yang simpel untuk logika, data, dan otomasi.',
     category: 'Pemrograman',
     status: 'active',
+    accent: 'python',
+    meta: '8 Bagian · Pemula',
     url: 'https://belajar-python-delta.vercel.app/',
     logoPath: '/logos/python.png',
     fallbackLabel: 'PY',
@@ -36,6 +40,7 @@ export const courses: Course[] = [
       'Mengenal cara kerja internet, IP address, dan jaringan dari awal.',
     category: 'Teknologi & Hardware',
     status: 'coming-soon',
+    accent: 'neutral',
     fallbackLabel: 'NET',
   },
   {
@@ -45,6 +50,12 @@ export const courses: Course[] = [
       'Kenalan dengan mikrokontroler, sensor, dan logika perangkat pintar.',
     category: 'Teknologi & Hardware',
     status: 'coming-soon',
+    accent: 'neutral',
     fallbackLabel: 'IoT',
   },
 ]
+
+/** URL materi aktif untuk pintasan cepat di navbar. */
+export const quickLinks = courses
+  .filter((course) => course.status === 'active')
+  .map((course) => ({ label: course.title.replace(/^Belajar\s+/i, ''), url: course.url! }))

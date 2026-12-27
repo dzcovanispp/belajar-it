@@ -1,13 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SearchX } from 'lucide-react'
 import Navbar from './components/Navbar'
-import HeroBanner from './components/HeroBanner'
+import HeroSection from './components/HeroSection'
 import CourseCard from './components/CourseCard'
 import Footer from './components/Footer'
-import { courses, courseCategories } from './data/courses'
-import type { Course, CourseCategory } from './types/course'
-
-type Filter = 'Semua' | CourseCategory
+import { courses } from './data/courses'
+import type { Course, CourseFilter } from './types/course'
 
 /** Pecah teks jadi kata kecil semua, biar "c++" tetap ketemu. */
 function tokenize(text: string) {
@@ -24,9 +22,46 @@ function matches(haystackTokens: string[], queryTokens: string[]) {
   )
 }
 
+/** Sedang mengetik di input/textarea? Jangan rebut tombol `/`. */
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false
+  return (
+    target.tagName === 'INPUT' ||
+    target.tagName === 'TEXTAREA' ||
+    target.tagName === 'SELECT' ||
+    target.isContentEditable
+  )
+}
+
 export default function App() {
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<Filter>('Semua')
+  const [filter, setFilter] = useState<CourseFilter>('Semua')
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  const resetView = useCallback(() => {
+    setQuery('')
+    setFilter('Semua')
+  }, [])
+
+  const focusSearch = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    searchRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  // Pintasan keyboard `/` untuk fokus ke kotak cari.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+      if (isTypingTarget(event.target)) return
+      event.preventDefault()
+      focusSearch()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [focusSearch])
 
   const filtered = useMemo(() => {
     const queryTokens = tokenize(query)
@@ -51,102 +86,54 @@ export default function App() {
     )
   }, [query, filter])
 
-  const isFiltering = query.trim() !== '' || filter !== 'Semua'
   const activeCount = courses.filter((course) => course.status === 'active').length
 
   return (
     <div id="top" className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar onResetView={resetView} onFocusSearch={focusSearch} />
 
       <main className="flex-1">
-        <HeroBanner
+        <HeroSection
           query={query}
           onQueryChange={setQuery}
+          filter={filter}
+          onFilterChange={setFilter}
           activeCount={activeCount}
-          totalCount={courses.length}
+          inputRef={searchRef}
         />
 
         <section
           id="materi"
-          className="shell scroll-mt-20 py-12 sm:py-14 lg:py-16"
+          aria-label="Daftar materi"
+          className="shell scroll-mt-20 pb-12 pt-2 sm:pb-14 sm:pt-3"
         >
-          <div className="flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
-                Jelajahi Materi
-              </h2>
-              <p className="mt-1.5 text-sm text-muted">
-                Pilih kategori, lalu mulai dari yang paling kamu butuhkan.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {courseCategories.map((category) => {
-                const active = filter === category
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setFilter(category)}
-                    aria-pressed={active}
-                    className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-                      active
-                        ? 'bg-soft text-soft-ink'
-                        : 'border border-line bg-card text-muted hover:border-brand-light/50 hover:text-brand'
-                    }`}
-                  >
-                    {category}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="mt-7 flex items-center justify-between gap-3">
-            <p className="text-sm font-medium text-muted">
-              {filtered.length} materi
-              {filter !== 'Semua' ? ` · ${filter}` : ''}
-            </p>
-            {isFiltering && (
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('')
-                  setFilter('Semua')
-                }}
-                className="text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-              >
-                Reset filter
-              </button>
-            )}
-          </div>
+          <p className="sr-only" aria-live="polite">
+            {filtered.length} materi ditemukan
+          </p>
 
           {filtered.length > 0 ? (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
-              {filtered.map((course) => (
-                <CourseCard key={course.id} course={course} />
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {filtered.map((course, index) => (
+                <CourseCard key={course.id} course={course} index={index} />
               ))}
             </div>
           ) : (
-            <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-card px-6 py-14 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-soft text-soft-ink">
-                <SearchX className="h-6 w-6" strokeWidth={2} />
+            <div className="fade-up mx-auto flex max-w-md flex-col items-center gap-2.5 rounded-2xl border border-dashed border-line bg-card px-6 py-10 text-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-soft text-soft-ink">
+                <SearchX className="h-5 w-5" strokeWidth={2} />
               </span>
               <p className="text-base font-semibold text-ink">
                 Materinya belum ketemu.
               </p>
-              <p className="max-w-sm text-sm text-muted">
+              <p className="text-sm text-muted">
                 Coba kata lain atau pilih kategori lain ya.
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setQuery('')
-                  setFilter('Semua')
-                }}
-                className="mt-1 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                onClick={resetView}
+                className="mt-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 ease-out hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2"
               >
-                Lihat semua materi
+                Reset Pencarian
               </button>
             </div>
           )}
