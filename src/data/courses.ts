@@ -15,7 +15,7 @@ export const courses: Course[] = [
     category: 'Pemrograman',
     status: 'active',
     url: 'https://belajar-cpp-woad.vercel.app/',
-    logoPath: '/logos/cpp.svg',
+    logoPath: '/logos/cpp.png',
     fallbackLabel: 'C++',
   },
   {
@@ -26,7 +26,7 @@ export const courses: Course[] = [
     category: 'Pemrograman',
     status: 'active',
     url: 'https://belajar-python-delta.vercel.app/',
-    logoPath: '/logos/python.svg',
+    logoPath: '/logos/python.png',
     fallbackLabel: 'PY',
   },
   {

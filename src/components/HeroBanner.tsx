@@ -29,11 +29,7 @@ export default function HeroBanner({
       <div className="shell relative grid gap-10 py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16 lg:py-20">
         {/* Kiri: judul, penjelasan, pencarian */}
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-soft">
-            Portal Belajar Teknologi
-          </span>
-
-          <h1 className="mt-5 text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Belajar IT dari Nol
           </h1>
           <p className="mt-4 text-base text-slate-300 sm:text-lg">

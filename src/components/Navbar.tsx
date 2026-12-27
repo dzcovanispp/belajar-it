@@ -10,16 +10,16 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-card/90 backdrop-blur">
       <nav className="shell flex items-center justify-between gap-3 py-3">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-card">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center">
             {logoFailed ? (
-              <span className="text-sm font-extrabold tracking-tight text-brand">
+              <span className="text-base font-extrabold tracking-tight text-brand">
                 IT
               </span>
             ) : (
               <img
                 src="/logo-belajar-it.png"
                 alt="Logo Belajar IT"
-                className="h-full w-full object-contain p-1"
+                className="h-full w-full object-contain"
                 onError={() => setLogoFailed(true)}
               />
             )}

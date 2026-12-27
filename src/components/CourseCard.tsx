@@ -24,19 +24,19 @@ export default function CourseCard({ course }: CourseCardProps) {
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-page">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center">
           {showLogo ? (
             <img
               src={course.logoPath}
               alt={`Logo ${course.title}`}
-              className="h-full w-full object-contain p-2"
+              className="h-full w-full object-contain"
               loading="lazy"
               onError={() => setLogoFailed(true)}
             />
           ) : FallbackIcon ? (
-            <FallbackIcon className="h-7 w-7 text-brand" strokeWidth={2} />
+            <FallbackIcon className="h-8 w-8 text-brand" strokeWidth={2} />
           ) : (
-            <span className="text-base font-extrabold tracking-tight text-brand">
+            <span className="text-lg font-extrabold tracking-tight text-brand">
               {course.fallbackLabel}
             </span>
           )}
