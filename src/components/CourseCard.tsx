@@ -19,24 +19,24 @@ export default function CourseCard({ course }: CourseCardProps) {
 
   return (
     <article
-      className={`flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-5 shadow-[0_8px_24px_-18px_rgba(30,41,59,0.25)] sm:p-6 ${
-        isActive ? '' : 'border-dashed bg-card/70'
+      className={`flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-5 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.35)] transition-colors sm:p-6 ${
+        isActive ? 'hover:border-brand-light/60' : 'border-dashed bg-page'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-soft">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-page">
           {showLogo ? (
             <img
               src={course.logoPath}
               alt={`Logo ${course.title}`}
-              className="h-full w-full object-contain p-2.5"
+              className="h-full w-full object-contain p-2"
               loading="lazy"
               onError={() => setLogoFailed(true)}
             />
           ) : FallbackIcon ? (
-            <FallbackIcon className="h-7 w-7 text-soft-ink" strokeWidth={2} />
+            <FallbackIcon className="h-7 w-7 text-brand" strokeWidth={2} />
           ) : (
-            <span className="text-sm font-extrabold tracking-tight text-soft-ink">
+            <span className="text-base font-extrabold tracking-tight text-brand">
               {course.fallbackLabel}
             </span>
           )}
@@ -59,13 +59,13 @@ export default function CourseCard({ course }: CourseCardProps) {
       {isActive && course.url ? (
         <a
           href={course.url}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto sm:self-start"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Mulai Belajar
           <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
         </a>
       ) : (
-        <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-page px-4 py-2.5 text-sm font-semibold text-muted sm:w-auto sm:self-start">
+        <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-card px-4 py-2.5 text-sm font-semibold text-muted">
           <Clock className="h-4 w-4" strokeWidth={2.2} />
           Segera Hadir
         </span>

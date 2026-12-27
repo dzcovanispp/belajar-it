@@ -1,30 +1,82 @@
-import HeroIllustration from './HeroIllustration'
+import { BookOpen, GraduationCap, Layers, Search } from 'lucide-react'
 
-export default function HeroBanner() {
+interface HeroBannerProps {
+  query: string
+  onQueryChange: (value: string) => void
+  activeCount: number
+  totalCount: number
+}
+
+const stats = [
+  { label: 'Materi Aktif', icon: BookOpen },
+  { label: 'Gratis', icon: GraduationCap },
+  { label: 'Bertahap', icon: Layers },
+]
+
+export default function HeroBanner({
+  query,
+  onQueryChange,
+  activeCount,
+  totalCount,
+}: HeroBannerProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand via-brand to-brand-light">
-      {/* Aksen latar halus */}
-      <div className="pointer-events-none absolute -left-24 -top-28 h-72 w-72 rounded-full bg-white/10" />
-      <div className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-white/5" />
+    <section className="hero-gradient relative overflow-hidden">
+      {/* Pola titik halus + aksen lembut */}
+      <div className="hero-dots pointer-events-none absolute inset-0 opacity-70" />
+      <div className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-brand-light/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 right-10 h-80 w-80 rounded-full bg-soft/10 blur-3xl" />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 pb-36 pt-14 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-10 md:pb-44 md:pt-20">
-        <div className="max-w-xl text-center md:text-left">
-          <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+      <div className="shell relative grid gap-10 py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16 lg:py-20">
+        {/* Kiri: judul, penjelasan, pencarian */}
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-soft">
+            Portal Belajar Teknologi
+          </span>
+
+          <h1 className="mt-5 text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Belajar IT dari Nol
           </h1>
-          <p className="mt-4 text-base text-white/85 sm:text-lg">
+          <p className="mt-4 text-base text-slate-300 sm:text-lg">
             Pilih materi, baca singkat, langsung latihan.
           </p>
-          <a
-            href="#materi"
-            className="mt-7 inline-block rounded-xl bg-accent px-6 py-3 text-base font-semibold text-white shadow-lg shadow-black/10 transition-colors hover:bg-accent-hover"
-          >
-            Pilih Materi
-          </a>
+
+          <div className="relative mt-7 max-w-xl">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
+              placeholder="Cari materi, misal: python"
+              aria-label="Cari materi"
+              className="w-full rounded-2xl border border-white/15 bg-card py-3.5 pl-12 pr-4 text-sm text-ink shadow-lg shadow-black/20 outline-none placeholder:text-muted/70 focus:border-brand-light focus:ring-2 focus:ring-brand-light/50 sm:text-base"
+            />
+          </div>
         </div>
 
-        <div className="w-full max-w-[300px] shrink-0 sm:max-w-[380px] md:max-w-[420px]">
-          <HeroIllustration />
+        {/* Kanan: ringkasan jalur belajar */}
+        <div className="rounded-3xl border border-white/12 bg-white/[0.07] p-6 backdrop-blur-sm sm:p-7">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-sm font-semibold text-white">Jalur Belajar</p>
+            <span className="rounded-full bg-soft px-3 py-1 text-xs font-bold text-soft-ink">
+              {totalCount} Materi
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-3">
+            {stats.map(({ label, icon: Icon }, index) => (
+              <div
+                key={label}
+                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-soft/15 text-soft">
+                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                </span>
+                <span className="text-sm font-medium text-slate-100">
+                  {index === 0 ? `${activeCount} ${label}` : label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

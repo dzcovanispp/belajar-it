@@ -4,3 +4,7 @@ dist-ssr
 .vercel
 *.local
 .DS_Store
+
+# Jangan push file Markdown selain README.md
+*.md
+!README.md

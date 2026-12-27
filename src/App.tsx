@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Search, SearchX } from 'lucide-react'
+import { SearchX } from 'lucide-react'
 import Navbar from './components/Navbar'
 import HeroBanner from './components/HeroBanner'
-import FeatureCards from './components/FeatureCards'
 import CourseCard from './components/CourseCard'
 import Footer from './components/Footer'
 import { courses, courseCategories } from './data/courses'
@@ -53,62 +52,83 @@ export default function App() {
   }, [query, filter])
 
   const isFiltering = query.trim() !== '' || filter !== 'Semua'
+  const activeCount = courses.filter((course) => course.status === 'active').length
 
   return (
     <div id="top" className="flex min-h-screen flex-col">
       <Navbar />
 
-      <div className="flex-1">
-        <HeroBanner />
-        <FeatureCards />
+      <main className="flex-1">
+        <HeroBanner
+          query={query}
+          onQueryChange={setQuery}
+          activeCount={activeCount}
+          totalCount={courses.length}
+        />
 
-        <section id="materi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-14 sm:px-6 md:pt-20">
-          <div className="mb-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-              Mau Belajar Apa Hari Ini?
-            </h2>
+        <section
+          id="materi"
+          className="shell scroll-mt-20 py-12 sm:py-14 lg:py-16"
+        >
+          <div className="flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
+                Jelajahi Materi
+              </h2>
+              <p className="mt-1.5 text-sm text-muted">
+                Pilih kategori, lalu mulai dari yang paling kamu butuhkan.
+              </p>
+            </div>
 
-            <div className="relative w-full md:max-w-xs">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Cari materi, misal: python"
-                aria-label="Cari materi"
-                className="w-full rounded-xl border border-line bg-card py-2.5 pl-10 pr-4 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-brand-light focus:ring-2 focus:ring-soft"
-              />
+            <div className="flex flex-wrap gap-2">
+              {courseCategories.map((category) => {
+                const active = filter === category
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setFilter(category)}
+                    aria-pressed={active}
+                    className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-soft text-soft-ink'
+                        : 'border border-line bg-card text-muted hover:border-brand-light/50 hover:text-brand'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <div className="mb-7 flex flex-wrap gap-2">
-            {courseCategories.map((category) => {
-              const active = filter === category
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setFilter(category)}
-                  className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'bg-soft text-soft-ink'
-                      : 'border border-line bg-card text-muted hover:text-brand'
-                  }`}
-                >
-                  {category}
-                </button>
-              )
-            })}
+          <div className="mt-7 flex items-center justify-between gap-3">
+            <p className="text-sm font-medium text-muted">
+              {filtered.length} materi
+              {filter !== 'Semua' ? ` · ${filter}` : ''}
+            </p>
+            {isFiltering && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('')
+                  setFilter('Semua')
+                }}
+                className="text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+              >
+                Reset filter
+              </button>
+            )}
           </div>
 
           {filtered.length > 0 ? (
-            <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
               {filtered.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-card px-6 py-14 text-center">
+            <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-card px-6 py-14 text-center">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-soft text-soft-ink">
                 <SearchX className="h-6 w-6" strokeWidth={2} />
               </span>
@@ -118,22 +138,20 @@ export default function App() {
               <p className="max-w-sm text-sm text-muted">
                 Coba kata lain atau pilih kategori lain ya.
               </p>
-              {isFiltering && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery('')
-                    setFilter('Semua')
-                  }}
-                  className="mt-1 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-                >
-                  Lihat semua materi
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('')
+                  setFilter('Semua')
+                }}
+                className="mt-1 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+              >
+                Lihat semua materi
+              </button>
             </div>
           )}
         </section>
-      </div>
+      </main>
 
       <Footer />
     </div>
