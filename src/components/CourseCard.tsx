@@ -30,7 +30,6 @@ export default function CourseCard({ course }: CourseCardProps) {
               src={course.logoPath}
               alt={`Logo ${course.title}`}
               className="h-full w-full object-contain"
-              loading="lazy"
               onError={() => setLogoFailed(true)}
             />
           ) : FallbackIcon ? (
