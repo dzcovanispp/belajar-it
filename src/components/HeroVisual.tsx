@@ -1,44 +1,3 @@
-import { Code2, Cpu, Network } from 'lucide-react'
-
-/** Lencana ikon melayang di sekitar kartu kode. */
-const chips = [
-  {
-    key: 'cpp',
-    className: '-left-2 top-4',
-    duration: '7.5s',
-    delay: '0s',
-    node: <span className="font-mono text-[12px] font-bold text-cpp">C++</span>,
-  },
-  {
-    key: 'code',
-    className: '-right-2 top-0',
-    duration: '8.5s',
-    delay: '0.9s',
-    node: <Code2 className="h-4 w-4 text-ink" strokeWidth={2.2} />,
-  },
-  {
-    key: 'net',
-    className: '-right-3 top-[46%]',
-    duration: '9s',
-    delay: '1.6s',
-    node: <Network className="h-4 w-4 text-cpp" strokeWidth={2.2} />,
-  },
-  {
-    key: 'mcu',
-    className: '-left-1 bottom-8',
-    duration: '8s',
-    delay: '0.4s',
-    node: <Cpu className="h-4 w-4 text-gold" strokeWidth={2.2} />,
-  },
-  {
-    key: 'py',
-    className: 'bottom-0 right-6',
-    duration: '7.8s',
-    delay: '1.2s',
-    node: <span className="font-mono text-[12px] font-bold text-gold">Py</span>,
-  },
-]
-
 export default function HeroVisual() {
   return (
     <div
@@ -49,26 +8,37 @@ export default function HeroVisual() {
       {/* Semburat cahaya lembut di belakang kartu */}
       <div className="aura-pulse pointer-events-none absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle_at_50%_45%,rgba(96,165,250,0.22),rgba(124,58,237,0.16)_45%,transparent_72%)] blur-2xl" />
 
-      {/* Titik cahaya dekoratif */}
-      <span
-        className="float-chip absolute left-6 top-1/2 h-1.5 w-6 rounded-full bg-cpp/40 blur-[6px]"
-        style={{ animationDuration: '6.5s' }}
-      />
-      <span
-        className="float-chip absolute right-10 top-6 h-1.5 w-1.5 rounded-full bg-gold/50 blur-[3px]"
-        style={{ animationDuration: '5.2s', animationDelay: '1.4s' }}
-      />
-
-      {/* Lencana ikon mengambang */}
-      {chips.map((chip) => (
-        <span
-          key={chip.key}
-          className={`float-chip absolute z-10 inline-flex h-10 min-w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.09] px-2.5 shadow-[0_12px_26px_-16px_rgba(0,0,0,0.9)] backdrop-blur-md ${chip.className}`}
-          style={{ animationDuration: chip.duration, animationDelay: chip.delay }}
-        >
-          {chip.node}
-        </span>
-      ))}
+      {/* Jejak PCB tipis di belakang kartu */}
+      <svg
+        viewBox="0 0 380 250"
+        fill="none"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-[340px] -translate-x-1/2 -translate-y-1/2 sm:w-[380px]"
+      >
+        <g stroke="#60A5FA" strokeOpacity="0.32" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+          {/* kanan atas */}
+          <path d="M 312 38 L 330 20 L 370 20" />
+          <circle cx="370" cy="20" r="2.4" fill="#60A5FA" fillOpacity="0.5" stroke="none" />
+          {/* kiri atas, bercabang */}
+          <path d="M 68 62 L 44 62 L 26 80 L 26 104" />
+          <path d="M 44 62 L 44 40 L 30 26" />
+          <circle cx="26" cy="104" r="2.4" fill="#60A5FA" fillOpacity="0.5" stroke="none" />
+          <circle cx="30" cy="26" r="2.4" fill="#60A5FA" fillOpacity="0.5" stroke="none" />
+          {/* kiri bawah */}
+          <path d="M 100 214 L 82 232 L 44 232" />
+          <circle cx="44" cy="232" r="2.4" fill="#60A5FA" fillOpacity="0.5" stroke="none" />
+        </g>
+        <g stroke="#A78BFA" strokeOpacity="0.34" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+          {/* kanan bawah */}
+          <path d="M 320 168 L 340 188 L 340 214 L 356 230" />
+          <circle cx="356" cy="230" r="2.4" fill="#A78BFA" fillOpacity="0.55" stroke="none" />
+          {/* kiri tengah */}
+          <path d="M 66 132 L 40 158 L 40 180" />
+          <circle cx="40" cy="180" r="2.4" fill="#A78BFA" fillOpacity="0.55" stroke="none" />
+        </g>
+        {/* via tembus dua sisi */}
+        <circle cx="44" cy="40" r="3" stroke="#A78BFA" strokeOpacity="0.4" strokeWidth="1.1" />
+        <circle cx="340" cy="188" r="3" stroke="#60A5FA" strokeOpacity="0.4" strokeWidth="1.1" />
+      </svg>
 
       {/* Kartu kode mini berbingkai gradasi emas-biru tipis */}
       <div className="code-frame relative mx-auto w-[272px] rounded-2xl bg-gradient-to-br from-gold/85 via-cpp/40 to-violet-400/70 p-[1.5px] shadow-[0_34px_60px_-32px_rgba(0,0,0,0.85)]">
@@ -119,6 +89,18 @@ export default function HeroVisual() {
                 print(<span className="text-code-str">"Sistem siap"</span>)
               </div>
               <div className="text-code-dim"># cek sensor</div>
+            </div>
+          </div>
+
+          {/* Bar output ala terminal, ikut berganti sesuai cuplikan */}
+          <div className="relative min-h-[31px] border-t border-white/10 px-4 py-2 font-mono text-[11px] leading-[1.5]">
+            <div className="snippet-a absolute inset-x-4 top-2 flex items-center gap-1.5 text-code-dim">
+              <span className="text-gold/80">&gt;</span>
+              <span className="text-code-ink">Halo, IoT!</span>
+            </div>
+            <div className="snippet-b absolute inset-x-4 top-2 flex items-center gap-1.5 text-code-dim">
+              <span className="text-gold/80">&gt;</span>
+              <span className="text-code-ink">Sistem siap</span>
             </div>
           </div>
         </div>
